@@ -1,0 +1,21 @@
+﻿name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run pytest -v
+
+# name: Actions sahifasida ko'rinadigan nom.
+# on: qachon ishga tushsin (push va pull_request).
+# jobs → test: bitta ish bloki.
+# runs-on: ubuntu-latest: toza Linux kompyuter (runner).
+# uses: tayyor qadam (kodni yuklash, uv ni o'rnatish).
+# run: oddiy terminal buyrug'i, xuddi sizning kompyuteringizdagidek.
