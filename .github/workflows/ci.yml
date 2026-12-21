@@ -19,3 +19,10 @@ jobs:
 # runs-on: ubuntu-latest: toza Linux kompyuter (runner).
 # uses: tayyor qadam (kodni yuklash, uv ni o'rnatish).
 # run: oddiy terminal buyrug'i, xuddi sizning kompyuteringizdagidek.
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Serverga chiqarilyapti..."
