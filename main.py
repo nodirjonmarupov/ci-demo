@@ -17,7 +17,7 @@ def health():
 def get_items():
     return {
         "items": [
-            {"id": 1, "name": "Docker Image"},
+            {"id": 1, "name": "Docker Imag"},
             {"id": 2, "name": "Docker Container"},
             {"id": 3, "name": "Port Mapping"},
         ]
