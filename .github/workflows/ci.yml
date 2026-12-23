@@ -12,6 +12,16 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - run: uv run pytest -v
+      - name: Check secret
+        env:
+          MY_PASSWORD: ${{ secrets.MY_TEST_SECRET }}
+        run: |
+          if [ -n "$MY_PASSWORD" ]; then
+            echo "Secret mavjud"
+          else
+            echo "Secret mavjud emas"
+            exit 1
+          fi
 
 # name: Actions sahifasida ko'rinadigan nom.
 # on: qachon ishga tushsin (push va pull_request).
