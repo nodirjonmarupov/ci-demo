@@ -23,12 +23,6 @@ jobs:
             exit 1
           fi
 
-# name: Actions sahifasida ko'rinadigan nom.
-# on: qachon ishga tushsin (push va pull_request).
-# jobs → test: bitta ish bloki.
-# runs-on: ubuntu-latest: toza Linux kompyuter (runner).
-# uses: tayyor qadam (kodni yuklash, uv ni o'rnatish).
-# run: oddiy terminal buyrug'i, xuddi sizning kompyuteringizdagidek.
 
   deploy:
     needs: test
@@ -36,3 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Serverga chiqarilyapti..."
+
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ci-demo .
